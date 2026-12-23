@@ -3,7 +3,7 @@ package level1.exercise1;
 import level1.exercise1.model.Month;
 import level1.exercise1.services.MonthService;
 
-import java.util.HashSet;
+import java.util.Iterator;
 
 public class MonthDemo {
 
@@ -26,4 +26,16 @@ public class MonthDemo {
         System.out.println(monthService.getUniqueMonths().size());
     }
 
+    public static void testIterator() {
+        MonthService monthService = new MonthService();
+        monthService.addInitialMonths();
+        monthService.insertAugust();
+        Iterator<Month> it = monthService.getUniqueMonths().iterator();
+        while (it.hasNext()) {
+            Month month = it.next();
+            System.out.println("Mes " + month.getName());
+        }
+    }
+
 }
+

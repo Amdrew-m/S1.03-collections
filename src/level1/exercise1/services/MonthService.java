@@ -20,7 +20,11 @@ public class MonthService {
     }
 
     public void insertAugust() {
-        months.add(7,new Month("August"));
+        months.add(7, new Month("August"));
+    }
+
+    public List<Month> getMonths() {
+        return new ArrayList<>(months);
     }
 
 }

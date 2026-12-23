@@ -1,6 +1,5 @@
 package level1.exercise1.model;
 
-import java.util.List;
 import java.util.Objects;
 
 public class Month {

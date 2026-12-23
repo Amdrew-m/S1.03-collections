@@ -3,7 +3,9 @@ package level1.exercise1.services;
 import level1.exercise1.model.Month;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class MonthService {
 
@@ -25,6 +27,11 @@ public class MonthService {
 
     public List<Month> getMonths() {
         return new ArrayList<>(months);
+    }
+
+    public Set<Month> getUniqueMonths() {
+        return new HashSet<>(months);
+
     }
 
 }

@@ -41,3 +41,34 @@ La prueba de duplicados añade agosto dos veces a propósito:
 - `getMonths()` devuelve una copia de la lista, para que nadie pueda borrar o cambiar los datos originales desde fuera.
 - En `Month` sobrescribí `equals()` y `hashCode()` para que dos meses sean iguales si tienen el mismo nombre. Sin ellos, el `HashSet` admitiría el mes repetido.
 - El `HashSet` no guarda el orden en que se añaden los elementos. Por eso los meses salen desordenados al recorrerlo con el `Iterator`.
+
+
+---
+
+## Nivel 1 - Ejercicio 2: ListIterator
+
+### Enunciado
+Crear una lista de números enteros y recorrerla hacia atrás con un `ListIterator`, para obtener una segunda lista con los mismos números en orden inverso.
+
+### Estructura
+```
+src/level1/exercise2/
+├── Main.java               → ejecuta el programa
+├── NumberDemo.java         → prueba los métodos de NumberService
+└── services/
+    └── NumberService.java  → crea la lista de números y la recorre para invertirla
+```
+
+### Salida esperada
+```
+[10, 20, 30, 40, 50]   → lista original
+[50, 40, 30, 20, 10]   → lista invertida
+```
+
+### Lo que he aprendido / decisiones
+Para invertir la lista sigo tres pasos:
+1. **Colocar el cursor al final.** Por defecto, un `ListIterator` empieza al principio de la lista. Con `numbers.listIterator(numbers.size())` empieza detrás del último número, porque `size()` indica cuántos elementos hay.
+2. **Recorrer hacia atrás.** Mientras `hasPrevious()` indique que queda algún número, `previous()` me lo da y retrocede una posición.
+3. **Guardar cada número** en una lista nueva. Como los leo del último al primero, quedan en orden inverso.
+
+Uso `size()` en lugar de escribir un 5 porque, si añado más números a la lista, el cursor seguirá empezando al final.

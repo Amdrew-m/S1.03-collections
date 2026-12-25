@@ -2,7 +2,6 @@ package level1.exercise2;
 
 import level1.exercise2.services.NumberService;
 
-import java.util.ArrayList;
 
 public class NumberDemo {
 

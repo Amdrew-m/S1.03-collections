@@ -14,9 +14,13 @@ public class CountryService {
         Scanner scanner = new Scanner(file);
 
         while (scanner.hasNextLine()) {
+
             String line = scanner.nextLine();
             String[] parts = line.split(" ");
+            if (!line.isEmpty()){
+
             countries.put(parts[0], parts[1]);
+            }
         }
         scanner.close();
     }

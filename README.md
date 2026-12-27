@@ -72,3 +72,73 @@ Para invertir la lista sigo tres pasos:
 3. **Guardar cada número** en una lista nueva. Como los leo del último al primero, quedan en orden inverso.
 
 Uso `size()` en lugar de escribir un 5 porque, si añado más números a la lista, el cursor seguirá empezando al final.
+
+
+
+
+---
+
+## Nivel 1 - Ejercicio 3: Capital Game
+
+### Descripción
+Juego de consola para adivinar capitales. Pregunta la capital de 10 países elegidos al azar y suma un punto por cada acierto.
+
+### Funcionalidades
+- Carga los países y sus capitales desde un fichero.
+- Elige 10 países distintos en cada partida.
+- Acepta las respuestas en mayúsculas o minúsculas.
+- Muestra la puntuación final.
+- Guarda el nombre y la puntuación sin borrar las partidas anteriores.
+
+### Cómo se ejecuta
+1. Abrir el proyecto en IntelliJ IDEA.
+2. Comprobar que existe `resources/countries.txt`.
+3. Ejecutar `src/level1/exercise3/Main.java`.
+4. Escribir el nombre y responder en la consola. Las capitales se escriben como en el fichero, casi siempre en inglés (`Rome`, `Lisbon`).
+5. Consultar el resultado en `resources/classificacio.txt`, que se crea al terminar la primera partida.
+
+### Demo
+```
+Como te llamas?
+Michelle
+¿Cual es la capital de Spain?
+Madrid
+¡Correcto!
+¿Cual es la capital de Armenia?
+eaven
+Incorrecto
+...
+Michelle, tu puntuacion es 8
+```
+
+### Estructura
+```
+resources/
+└── countries.txt            → países y capitales
+src/level1/exercise3/
+├── Main.java                → une todas las piezas y arranca el juego
+├── services/
+│   ├── CountryService.java  → lee el fichero y almacena los países
+│   ├── GameService.java     → reglas del juego: elige, comprueba y suma
+│   └── RankingService.java  → guarda los resultados
+└── ui/
+    └── ConsoleUI.java       → habla con el usuario: pregunta y muestra
+```
+
+### Formato de `countries.txt`
+Cada línea contiene un país y su capital:
+```
+Andorra Andorra_la_Vella
+```
+- El **espacio** separa el país de la capital.
+- El **guion bajo** une las palabras de un mismo nombre. El programa lo cambia por un espacio al mostrar el país y al comprobar la respuesta.
+- Es el fichero original del curso y contiene algunas capitales incorrectas, como `Georgia Atlanta`.
+
+### Decisiones técnicas
+- **`HashMap`**: cada país (clave) tiene su capital (valor), así que la encuentro directamente a partir del país.
+- **Una responsabilidad por clase**: si cambian las reglas del juego, solo modifico `GameService`.
+- **Excepciones**: si falta el fichero o no se puede guardar, el usuario ve un mensaje claro.
+- **Líneas vacías**: se ignoran al leer, porque el fichero tiene una al final.
+
+### Lo que he aprendido
+A pasar de pseudocódigo a código: primero pienso los pasos en palabras y después los escribo en Java.

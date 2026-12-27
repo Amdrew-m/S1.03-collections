@@ -36,3 +36,4 @@ bin/
 
 # Secretos locales
 .env
+resources/classificacio.txt

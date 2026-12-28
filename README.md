@@ -170,3 +170,31 @@ false   → Restaurant A, 9: duplicado exacto
 ### Lo que he aprendido / decisiones
 - Dos restaurantes con el mismo nombre y distinta puntuación pueden estar en el `HashSet`. Si coinciden el nombre y la puntuación, el segundo es un duplicado: no entra y `add()` devuelve `false`.
 - Para detectarlo, el `HashSet` usa `hashCode()` para saber dónde buscar y `equals()` para confirmar si ya hay uno igual. Por eso los dos métodos usan los mismos atributos: `name` y `score`.
+
+---
+
+## Nivel 2 - Ejercicio 2: Ordenación múltiple
+
+### Enunciado
+A partir de la clase `Restaurant` del ejercicio anterior, ordenar los restaurantes alfabéticamente por su nombre y, si coinciden, por puntuación en orden descendente.
+
+### Estructura
+```
+src/level2/exercise2/
+├── Main.java                   → añade tres restaurantes desordenados y los muestra ordenados
+└── services/
+    └── RestaurantService.java  → guarda los restaurantes en una lista y los ordena
+```
+La clase `Restaurant` se reutiliza desde `src/level2/exercise1/model/`.
+
+### Salida esperada
+```
+Restaurant A, Puntuacion: 9
+Restaurant A, Puntuacion: 7
+Restaurant B, Puntuacion: 8
+```
+
+### Lo que he aprendido / decisiones
+- **Lista y no `HashSet`:** el ejercicio pide ordenar. Un `HashSet` no guarda ningún orden, mientras que una lista mantiene cada elemento en su posición y se puede ordenar con `sort()`.
+- **Dos restaurantes con el mismo nombre:** se compara la puntuación, y va antes el que tiene la mayor. Como Java ordena de menor a mayor por defecto, uso `reversed()` solo en la puntuación.
+- **Lo que más me costó:** integrar varios conceptos nuevos a la vez: `Comparator`, `comparing()`, `thenComparing()` y `reversed()`. También confundía `Restaurant`, que es un solo restaurante, con `RestaurantService`, que guarda la lista de restaurantes.

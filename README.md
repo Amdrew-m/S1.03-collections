@@ -142,3 +142,31 @@ Andorra Andorra_la_Vella
 
 ### Lo que he aprendido
 A pasar de pseudocódigo a código: primero pienso los pasos en palabras y después los escribo en Java.
+
+---
+
+## Nivel 2 - Ejercicio 1: HashSet sin duplicados exactos
+
+### Enunciado
+Crear una clase `Restaurant` con nombre y puntuación, e implementar `equals()` y `hashCode()` para que un `HashSet` no admita dos restaurantes con el mismo nombre y la misma puntuación.
+
+### Estructura
+```
+src/level2/exercise1/
+├── Main.java                   → añade tres restaurantes y muestra si entran
+├── model/
+│   └── Restaurant.java         → representa un restaurante
+└── services/
+    └── RestaurantService.java  → guarda los restaurantes en un HashSet
+```
+
+### Salida esperada
+```
+true    → Restaurant A, 9
+true    → Restaurant A, 7: mismo nombre, distinta puntuación
+false   → Restaurant A, 9: duplicado exacto
+```
+
+### Lo que he aprendido / decisiones
+- Dos restaurantes con el mismo nombre y distinta puntuación pueden estar en el `HashSet`. Si coinciden el nombre y la puntuación, el segundo es un duplicado: no entra y `add()` devuelve `false`.
+- Para detectarlo, el `HashSet` usa `hashCode()` para saber dónde buscar y `equals()` para confirmar si ya hay uno igual. Por eso los dos métodos usan los mismos atributos: `name` y `score`.

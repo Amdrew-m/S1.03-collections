@@ -2,6 +2,7 @@ package level3.ui;
 
 import level3.model.Person;
 import level3.services.PersonService;
+
 import java.util.List;
 import java.util.Scanner;
 
@@ -53,19 +54,47 @@ public class ConsoleUI {
     }
 
     private void addNewPerson() {
-        System.out.println("Nombre: ");
-        String name = scanner.nextLine();
+        String name = askText("Nombre: ");
+        String lastName = askText("Apellidos: ");
+        String dni = askDni();
 
-        System.out.println("Apellido: ");
-        String lastName = scanner.nextLine();
+        if (personService.existsByDni(dni)) {
+            System.out.println("Ya existe una persona con ese DNI");
+        } else {
+            Person person = new Person(name, lastName, dni);
+            personService.addPerson(person);
+            System.out.println("Persona añadida: " + name + " " + lastName);
+        }
+    }
 
-        System.out.println("Dni: ");
-        String dni = scanner.nextLine();
+    private String askText(String message) {
+        String text;
+        do {
+            System.out.println(message);
+            text = scanner.nextLine();
+            if (text.isBlank()) {
+                System.out.println("Este dato es obligatorio");
+            }
+        } while (text.isBlank());
+        return text;
 
-        Person person = new Person(name, lastName, dni);
-        personService.addPerson(person);
+    }
 
-        System.out.println("Persona añadida: " + name + " " + lastName);
+    private boolean isValidDni(String dni) {
+        String pattern = "\\d{8}[A-Z]";
+        return dni.matches(pattern);
+    }
+
+    private String askDni() {
+        String dni;
+        do {
+            dni = askText("DNI: ");
+            if (!isValidDni(dni)) {
+                System.out.println("Formato incorrecto");
+            }
+        } while (!isValidDni(dni));
+        return dni;
+
     }
 
     private void showPeople(List<Person> personList) {

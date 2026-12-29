@@ -17,6 +17,13 @@ public class PersonService {
         personList.add(person);
     }
 
+    public boolean existsByDni(String dni){
+        for ( Person person : personList){
+            if (person.getDni().equals(dni)) return  true;
+        }
+        return  false;
+    }
+
     public void loadPeople() throws FileNotFoundException {
         File file = new File("resources/people.csv");
         Scanner scanner = new Scanner(file);

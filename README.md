@@ -198,3 +198,58 @@ Restaurant B, Puntuacion: 8
 - **Lista y no `HashSet`:** el ejercicio pide ordenar. Un `HashSet` no guarda ningún orden, mientras que una lista mantiene cada elemento en su posición y se puede ordenar con `sort()`.
 - **Dos restaurantes con el mismo nombre:** se compara la puntuación, y va antes el que tiene la mayor. Como Java ordena de menor a mayor por defecto, uso `reversed()` solo en la puntuación.
 - **Lo que más me costó:** integrar varios conceptos nuevos a la vez: `Comparator`, `comparing()`, `thenComparing()` y `reversed()`. También confundía `Restaurant`, que es un solo restaurante, con `RestaurantService`, que guarda la lista de restaurantes.
+
+---
+
+## Nivel 3 - Ejercicio 1: Gestor de personas
+
+### Enunciado
+Leer un fichero CSV con nombre, apellidos y DNI, guardar cada persona en un objeto `Person` y mostrar un menú para introducir personas y listarlas ordenadas por nombre, apellidos o DNI, en los dos sentidos.
+
+### Cómo se ejecuta
+1. Comprobar que existe `resources/people.csv`.
+2. Ejecutar `src/level3/Main.java`.
+3. Escribir el número de una opción del menú.
+
+### Estructura
+```
+resources/
+└── people.csv               → una persona por línea: nombre,apellidos,DNI
+src/level3/
+├── Main.java                → solo arranca el programa
+├── model/
+│   └── Person.java          → representa a una persona con sus datos
+├── services/
+│   └── PersonService.java   → lógica de negocio: carga, añade, busca y ordena
+└── ui/
+    └── ConsoleUI.java       → habla con el usuario: pregunta y muestra
+```
+
+### Demo
+Listado por apellidos (opción 4):
+```
+Nombre      Apellidos             DNI
+Andreu      Ballestero Llenas     34835767J
+Miquel      Bayona Font           48743957B
+Guillem     Capdevila Riu         33957834J
+Albert      Carbonell Ferrer      77364986R
+Ferran      Casas Coderch         23047848P
+Maria       Casellas Fuste        47102244S
+Genis       Ciutat Vendrell       39718459N
+```
+Control de errores al introducir una persona (opción 1):
+```
+DNI: 
+hola
+Formato incorrecto
+DNI: 
+34835767J
+Ya existe una persona con ese DNI
+```
+
+### Lo que he aprendido / decisiones
+- **Una responsabilidad por clase:** es la estructura que mantengo en los últimos ejercicios. Así, cuando tengo que cambiar algo, no tengo que moverlo todo a la vez.
+- **Un solo método para ordenar:** `sortBy` sirve para cualquier orden, ya sea por nombre, apellidos o DNI. Cada método le pasa su `Comparator` y no repito el código de ordenar.
+- **Control de errores (mejora propia):** al principio, el programa no avisaba de si la persona se había añadido y aceptaba un DNI que ya existía. Ahora avisa, no admite datos vacíos y comprueba que el DNI tenga el formato correcto y no esté duplicado.
+- **Atributos `final`:** una vez creada la persona, sus datos no se pueden modificar. En un caso real, cambiar un DNI por error sería un problema grave.
+- **Alcance:** las personas nuevas se guardan solo mientras el programa está abierto. No se escriben en el CSV.
